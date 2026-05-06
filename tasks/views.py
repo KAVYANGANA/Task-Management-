@@ -14,9 +14,9 @@ class TaskViewSet(viewsets.ModelViewSet):
         user = self.request.user
 
         if user .is_superuser or user.role.lower() == 'admin':
-            return Task.objects.all()
+            return Task.objects.select_related('created_by').all()
 
-        return Task.objects.filter(created_by=user)
+        return Task.objects.select_related('created_by').filter(created_by=user)
 
     def perform_create(self, serializer):
         serializer.save(created_by=self.request.user)
