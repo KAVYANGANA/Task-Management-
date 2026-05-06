@@ -18,3 +18,7 @@ class TaskViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         serializer.save(created_by=self.request.user)
+
+    filterset_fields = ['status', 'priority']
+    search_fields = ['title']
+    ordering_fields = ['due_date', 'created_at']
