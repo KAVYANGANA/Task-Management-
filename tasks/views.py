@@ -2,16 +2,18 @@ from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
 from .models import Task
 from .serializers import TaskSerializer
+from .permissions import IsAdminOrOwner
+
 
 
 class TaskViewSet(viewsets.ModelViewSet):
     serializer_class = TaskSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated,IsAdminOrOwner]
 
     def get_queryset(self):
         user = self.request.user
 
-        if user.role == 'admin':
+        if user .is_superuser or user.role.lower() == 'admin':
             return Task.objects.all()
 
         return Task.objects.filter(created_by=user)
